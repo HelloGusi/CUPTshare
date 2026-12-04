@@ -1,0 +1,9 @@
+title: CUPT 2027 校内赛资料库
+description: 三个选题的推导、数值计算与实验记录
+markdown: GFM
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
