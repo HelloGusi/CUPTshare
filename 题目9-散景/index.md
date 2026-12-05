@@ -12,7 +12,7 @@ Bokeh is an effect observed in photographs that show objects at different distan
 
 ## 进度
 
-未开始。
+初步想法：决定实际图像的是理想图像的光强分布，与PSF(点扩散函数)，关键在于计算PSF。PSF可分为两部分贡献：几何光学成像与衍射效应，两者贡献此消彼长。实际测量时还要定义清晰度的指标，预计使用MTF50。
 
 ## 待办
 
