@@ -5,7 +5,7 @@
     var btn = e.target.closest ? e.target.closest(".dl-btn") : null;
     if (!btn || btn.disabled) return;
     e.preventDefault();
-    var path = btn.getAttribute("data-path") || "";
+    var path = (btn.getAttribute("data-path") || "").replace(/^\/+/, "");
     var name = btn.getAttribute("data-name") || path.split("/").pop();
     var span = btn.querySelector("span");
     var label = span ? span.textContent : "";

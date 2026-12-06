@@ -20,6 +20,19 @@
   <script defer src="{{ '/assets/katex/auto-render.min.js' | relative_url }}"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
+      // GitHub 风格的 ```math 代码块：Jekyll 输出为 pre>code，KaTeX auto-render 会跳过，故先手动渲染
+      document.querySelectorAll("code.language-math").forEach(function (code) {
+        var tex = code.textContent;
+        var host = document.createElement("div");
+        host.className = "math-block";
+        try {
+          katex.render(tex, host, { displayMode: true, throwOnError: false });
+        } catch (e) {
+          host.textContent = tex;
+        }
+        var pre = code.closest("pre");
+        (pre || code).parentNode.replaceChild(host, pre || code);
+      });
       renderMathInElement(document.body, {
         delimiters: [
           { left: "$$", right: "$$", display: true },

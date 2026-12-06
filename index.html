@@ -16,7 +16,6 @@ wide: true
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
         玩一局 · 信号跑者
       </button>
-      <span class="play-note">队友放松用 · 空格跳跃，空中再按二段跳</span>
     </div>
   </div>
 </section>
@@ -38,6 +37,18 @@ wide: true
           <span class="file-name">{{ p.title | default: p.name | remove: '.md' }}</span>
         </a>
         <button class="dl-btn" type="button" data-path="{{ p.path }}" data-name="{{ p.name }}" aria-label="下载 {{ p.title | default: p.name | remove: '.md' }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>下载</span>
+        </button>
+      </li>
+      {%- endfor -%}
+      {%- assign extras = site.static_files | where_exp: "f", "f.path contains '题目9-散景'" | sort: "path" -%}
+      {%- for f in extras -%}
+      <li class="file-row">
+        <a class="file-main" href="{{ f.url }}">
+          <span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+          <span class="file-name">{{ f.name }}</span>
+        </a>
+        <button class="dl-btn" type="button" data-path="{{ f.url | remove_first: site.baseurl | remove_first: '/' }}" data-name="{{ f.name }}" aria-label="下载 {{ f.name }}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>下载</span>
         </button>
       </li>
@@ -78,6 +89,18 @@ wide: true
         </button>
       </li>
       {%- endfor -%}
+      {%- assign extras = site.static_files | where_exp: "f", "f.path contains '题目12-粉笔点线'" | sort: "path" -%}
+      {%- for f in extras -%}
+      <li class="file-row">
+        <a class="file-main" href="{{ f.url }}">
+          <span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+          <span class="file-name">{{ f.name }}</span>
+        </a>
+        <button class="dl-btn" type="button" data-path="{{ f.url | remove_first: site.baseurl | remove_first: '/' }}" data-name="{{ f.name }}" aria-label="下载 {{ f.name }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>下载</span>
+        </button>
+      </li>
+      {%- endfor -%}
       {%- if docs.size == 0 -%}
       <li class="file-row">
         <a class="file-main" href="{{ '/题目12-粉笔点线/' | relative_url }}">
@@ -110,6 +133,18 @@ wide: true
           <span class="file-name">{{ p.title | default: p.name | remove: '.md' }}</span>
         </a>
         <button class="dl-btn" type="button" data-path="{{ p.path }}" data-name="{{ p.name }}" aria-label="下载 {{ p.title | default: p.name | remove: '.md' }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>下载</span>
+        </button>
+      </li>
+      {%- endfor -%}
+      {%- assign extras = site.static_files | where_exp: "f", "f.path contains '题目16-磁性旋转木马'" | sort: "path" -%}
+      {%- for f in extras -%}
+      <li class="file-row">
+        <a class="file-main" href="{{ f.url }}">
+          <span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+          <span class="file-name">{{ f.name }}</span>
+        </a>
+        <button class="dl-btn" type="button" data-path="{{ f.url | remove_first: site.baseurl | remove_first: '/' }}" data-name="{{ f.name }}" aria-label="下载 {{ f.name }}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>下载</span>
         </button>
       </li>
