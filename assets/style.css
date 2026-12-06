@@ -201,12 +201,13 @@ section { scroll-margin-top: 4.6rem; }
   border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
   overflow: hidden; display: flex; flex-direction: column;
 }
-.game-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .7rem 1rem; border-bottom: 1px solid var(--border-soft); }
+.game-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem .8rem; padding: .7rem 1rem; border-bottom: 1px solid var(--border-soft); }
 .game-title { font-weight: bold; }
 .game-tools { display: flex; gap: .4rem; }
 .game-tools button {
   font: inherit; font-size: .8rem; color: var(--ink-soft); background: transparent;
   border: 1px solid var(--border); border-radius: 6px; padding: .25rem .6rem; cursor: pointer;
+  white-space: nowrap; flex: none;
 }
 .game-tools button:hover { color: var(--accent); border-color: var(--accent); }
 .runner-hud { display: flex; gap: 1.4rem; padding: .5rem 1rem; color: var(--muted); font-size: .85rem; border-bottom: 1px solid var(--border-soft); }
