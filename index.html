@@ -22,7 +22,8 @@ wide: true
   <div class="topic-docs">
     <h2 class="docs-head">推导与记录</h2>
     <ul>
-      {%- assign docs = site.html_pages | where_exp: "p", "p.path contains '题目9-散景' and p.name != 'index.md'" | sort: "path" -%}
+      {%- assign folder = site.html_pages | where_exp: "p", "p.path contains '题目9-散景'" -%}
+      {%- assign docs = folder | where_exp: "p", "p.name != 'index.md'" | sort: "path" -%}
       {%- for p in docs -%}
       <li><a href="{{ p.url | relative_url }}"><span>{{ p.title | default: p.name | remove: '.md' }}</span><span class="doc-kind">推导</span></a></li>
       {%- endfor -%}
@@ -41,7 +42,8 @@ wide: true
   <div class="topic-docs">
     <h2 class="docs-head">推导与记录</h2>
     <ul>
-      {%- assign docs = site.html_pages | where_exp: "p", "p.path contains '题目12-粉笔点线' and p.name != 'index.md'" | sort: "path" -%}
+      {%- assign folder = site.html_pages | where_exp: "p", "p.path contains '题目12-粉笔点线'" -%}
+      {%- assign docs = folder | where_exp: "p", "p.name != 'index.md'" | sort: "path" -%}
       {%- for p in docs -%}
       <li><a href="{{ p.url | relative_url }}"><span>{{ p.title | default: p.name | remove: '.md' }}</span><span class="doc-kind">推导</span></a></li>
       {%- endfor -%}
@@ -60,7 +62,8 @@ wide: true
   <div class="topic-docs">
     <h2 class="docs-head">推导与记录</h2>
     <ul>
-      {%- assign docs = site.html_pages | where_exp: "p", "p.path contains '题目16-磁性旋转木马' and p.name != 'index.md'" | sort: "path" -%}
+      {%- assign folder = site.html_pages | where_exp: "p", "p.path contains '题目16-磁性旋转木马'" -%}
+      {%- assign docs = folder | where_exp: "p", "p.name != 'index.md'" | sort: "path" -%}
       {%- for p in docs -%}
       <li><a href="{{ p.url | relative_url }}"><span>{{ p.title | default: p.name | remove: '.md' }}</span><span class="doc-kind">推导</span></a></li>
       {%- endfor -%}
