@@ -20,9 +20,24 @@
   <script defer src="{{ '/assets/katex/auto-render.min.js' | relative_url }}"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      // GitHub 风格的 ```math 代码块：Jekyll 输出为 pre>code，KaTeX auto-render 会跳过，故先手动渲染
-      document.querySelectorAll("code.language-math").forEach(function (code) {
-        var tex = code.textContent;
+      // 自动识别多种公式写法，无需手工转换：math/latex/tex 代码块、无标记公式代码块、裸公式段落，其余交给 auto-render
+      function texOf(node) {
+        var s = "";
+        node.childNodes.forEach(function (n) {
+          if (n.nodeType === 3) s += n.nodeValue;
+          else if (n.nodeName === "BR") s += "\n";
+          else s += n.textContent;
+        });
+        return s;
+      }
+      function looksLikeTeX(t) {
+        if (!t || t.length < 4) return false;
+        if (/\$|\\\(|\\\[/.test(t)) return false;
+        if (!/\\[a-zA-Z]{2,}/.test(t)) return false;
+        if (/[一-鿿]/.test(t) && !/^\\begin\{/.test(t.trim())) return false;
+        return /[_^{}]|\\begin\{|\\frac|\\int|\\sum|\\sqrt/.test(t);
+      }
+      function renderBlock(tex, target) {
         var host = document.createElement("div");
         host.className = "math-block";
         try {
@@ -30,13 +45,26 @@
         } catch (e) {
           host.textContent = tex;
         }
-        var pre = code.closest("pre");
-        (pre || code).parentNode.replaceChild(host, pre || code);
+        target.parentNode.replaceChild(host, target);
+      }
+      document.querySelectorAll("code.language-math, code.language-latex, code.language-tex").forEach(function (code) {
+        renderBlock(code.textContent, code.closest("pre") || code);
+      });
+      document.querySelectorAll("pre > code:not([class])").forEach(function (code) {
+        var t = code.textContent;
+        if (looksLikeTeX(t)) renderBlock(t, code.closest("pre"));
+      });
+      document.querySelectorAll("main p").forEach(function (p) {
+        if (p.querySelector("code,img,a,button,.katex")) return;
+        var t = texOf(p);
+        if (looksLikeTeX(t)) renderBlock(t, p);
       });
       renderMathInElement(document.body, {
         delimiters: [
           { left: "$$", right: "$$", display: true },
-          { left: "$", right: "$", display: false }
+          { left: "$", right: "$", display: false },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false }
         ],
         throwOnError: false
       });
