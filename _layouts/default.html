@@ -37,6 +37,14 @@
         if (/[一-鿿]/.test(t) && !/^\\begin\{/.test(t.trim())) return false;
         return /[_^{}]|\\begin\{|\\frac|\\int|\\sum|\\sqrt/.test(t);
       }
+      function unwrap(t) {
+        var s = t.trim();
+        if (/^\\\[[\s\S]*\\\]$/.test(s)) return s.slice(2, -2);
+        if (/^\\\([\s\S]*\\\)$/.test(s)) return s.slice(2, -2);
+        if (/^\[[\s\S]*\]$/.test(s) && looksLikeTeX(s.slice(1, -1))) return s.slice(1, -1);
+        if (/^\([\s\S]*\)$/.test(s) && looksLikeTeX(s.slice(1, -1))) return s.slice(1, -1);
+        return s;
+      }
       function renderBlock(tex, target) {
         var host = document.createElement("div");
         host.className = "math-block";
@@ -51,12 +59,12 @@
         renderBlock(code.textContent, code.closest("pre") || code);
       });
       document.querySelectorAll("pre > code:not([class])").forEach(function (code) {
-        var t = code.textContent;
+        var t = unwrap(code.textContent);
         if (looksLikeTeX(t)) renderBlock(t, code.closest("pre"));
       });
       document.querySelectorAll("main p").forEach(function (p) {
         if (p.querySelector("code,img,a,button,.katex")) return;
-        var t = texOf(p);
+        var t = unwrap(texOf(p));
         if (looksLikeTeX(t)) renderBlock(t, p);
       });
       renderMathInElement(document.body, {
