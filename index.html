@@ -1,0 +1,72 @@
+---
+title: CUPT 校内赛资料库
+wide: true
+---
+
+<section id="about" class="about">
+  <div class="about-left">
+    <h1>CUPT 校内赛资料库</h1>
+    <p class="about-tag">CUPT 2027 · 题目 9 / 12 / 16</p>
+  </div>
+  <div class="about-right">
+    <canvas id="binary-field" aria-label="二进制互动场：移动鼠标扰动，点击翻转比特"></canvas>
+    <p class="field-hint">移动鼠标扰动比特场 · 点击翻转一片</p>
+  </div>
+</section>
+
+<section id="topic-9" class="topic topic-9">
+  <a class="topic-label" href="{{ '/题目9-散景/' | relative_url }}">
+    <span class="topic-no">题目 9</span>
+    <span class="topic-name">散景</span>
+  </a>
+  <div class="topic-docs">
+    <h2 class="docs-head">推导与记录</h2>
+    <ul>
+      {%- assign docs = site.html_pages | where_exp: "p", "p.path contains '题目9-散景' and p.name != 'index.md'" | sort: "path" -%}
+      {%- for p in docs -%}
+      <li><a href="{{ p.url | relative_url }}"><span>{{ p.title | default: p.name | remove: '.md' }}</span><span class="doc-kind">推导</span></a></li>
+      {%- endfor -%}
+      {%- if docs.size == 0 -%}
+      <li><a href="{{ '/题目9-散景/' | relative_url }}"><span>题目原文与初步想法</span><span class="doc-kind">题目页</span></a></li>
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+<section id="topic-12" class="topic topic-12">
+  <a class="topic-label" href="{{ '/题目12-粉笔点线/' | relative_url }}">
+    <span class="topic-no">题目 12</span>
+    <span class="topic-name">粉笔点线</span>
+  </a>
+  <div class="topic-docs">
+    <h2 class="docs-head">推导与记录</h2>
+    <ul>
+      {%- assign docs = site.html_pages | where_exp: "p", "p.path contains '题目12-粉笔点线' and p.name != 'index.md'" | sort: "path" -%}
+      {%- for p in docs -%}
+      <li><a href="{{ p.url | relative_url }}"><span>{{ p.title | default: p.name | remove: '.md' }}</span><span class="doc-kind">推导</span></a></li>
+      {%- endfor -%}
+      {%- if docs.size == 0 -%}
+      <li><a href="{{ '/题目12-粉笔点线/' | relative_url }}"><span>题目原文与初步想法</span><span class="doc-kind">题目页</span></a></li>
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+<section id="topic-16" class="topic topic-16">
+  <a class="topic-label" href="{{ '/题目16-磁性旋转木马/' | relative_url }}">
+    <span class="topic-no">题目 16</span>
+    <span class="topic-name">磁性旋转木马</span>
+  </a>
+  <div class="topic-docs">
+    <h2 class="docs-head">推导与记录</h2>
+    <ul>
+      {%- assign docs = site.html_pages | where_exp: "p", "p.path contains '题目16-磁性旋转木马' and p.name != 'index.md'" | sort: "path" -%}
+      {%- for p in docs -%}
+      <li><a href="{{ p.url | relative_url }}"><span>{{ p.title | default: p.name | remove: '.md' }}</span><span class="doc-kind">推导</span></a></li>
+      {%- endfor -%}
+      {%- if docs.size == 0 -%}
+      <li><a href="{{ '/题目16-磁性旋转木马/' | relative_url }}"><span>题目原文与初步想法</span><span class="doc-kind">题目页</span></a></li>
+      {%- endif -%}
+    </ul>
+  </div>
+</section>

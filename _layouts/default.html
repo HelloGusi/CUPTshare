@@ -4,6 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | default: site.title }}</title>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("cupt-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/katex/katex.min.css' | relative_url }}">
   <script defer src="{{ '/assets/katex/katex.min.js' | relative_url }}"></script>
@@ -19,16 +29,64 @@
       });
     });
   </script>
+  <script>
+    window.CUPT_SEARCH = [
+      {%- assign sp = site.html_pages | sort: "path" -%}
+      {%- for p in sp -%}
+      {%- if p.url == '/' or p.url == '/index.html' or p.name == 'README.md' or p.search_exclude -%}{%- continue -%}{%- endif -%}
+      {
+        t: {{ p.title | default: p.name | remove: '.md' | jsonify }},
+        u: {{ p.url | relative_url | jsonify }},
+        g: {{ p.path | split: '/' | first | jsonify }},
+        x: {{ p.content | strip_html | strip_newlines | truncate: 2500 | jsonify }}
+      },
+      {%- endfor -%}
+    ];
+  </script>
 </head>
 <body>
-  <header>
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <a href="{{ '/' | relative_url }}#about" data-anchor="about">关于</a>
+      <a href="{{ '/' | relative_url }}#topic-9" data-anchor="topic-9">散景</a>
+      <a href="{{ '/' | relative_url }}#topic-12" data-anchor="topic-12">粉笔点线</a>
+      <a href="{{ '/' | relative_url }}#topic-16" data-anchor="topic-16">磁性旋转木马</a>
+    </nav>
+    <div class="header-tools">
+      <button id="search-open" class="tool-btn" type="button" aria-label="检索全站">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>检索</span>
+      </button>
+      <button id="theme-toggle" class="tool-btn icon-only" type="button" aria-label="切换白天 / 黑夜">
+        <svg class="ic-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.2" y1="5.2" x2="7" y2="7"/><line x1="17" y1="17" x2="18.8" y2="18.8"/><line x1="5.2" y1="18.8" x2="7" y2="17"/><line x1="17" y1="7" x2="18.8" y2="5.2"/></g></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
   </header>
-  <main>
+
+  <div id="search-overlay" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="检索全站">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search-input" type="search" placeholder="检索标题或正文，回车打开第一条…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <div id="search-results" role="listbox"></div>
+      <div class="search-hint"><span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span></div>
+    </div>
+  </div>
+
+  <main class="{% if page.wide %}wide{% endif %}">
     {{ content }}
   </main>
+
   <footer>
     CUPT 2027 校内赛 · 题目 9 / 12 / 16
   </footer>
+
+  <script defer src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/search.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/binary-field.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/nav.js' | relative_url }}"></script>
 </body>
 </html>
