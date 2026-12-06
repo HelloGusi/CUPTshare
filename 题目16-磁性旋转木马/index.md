@@ -12,11 +12,8 @@ Several neodymium magnets are attached to a horizontal disc, with adjacent magne
 
 ## 进度
 
-- 已完成：2n 磁偶极子磁场分布的解析推导与数值计算（n=180，$|S|\approx 4n^3$）
-- 已完成：旋转磁场的感生电场推导
-- 进行中：钢球受力（安培力 / 磁化势能）
+- 
 
 ## 待办
 
-- 钢球受力的完整推导
-- 实验
+
