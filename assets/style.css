@@ -1,22 +1,22 @@
 /* ============ 主题变量 ============ */
 :root {
-  --bg: #f6f4ee;
-  --surface: #fffdf7;
-  --surface-2: #efece3;
-  --ink: #1c2530;
-  --ink-soft: #4c5663;
-  --muted: #7d8590;
-  --border: #d9d3c5;
-  --border-soft: #e6e1d5;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f7fa;
+  --ink: #172632;
+  --ink-soft: #3d4c5c;
+  --muted: #627080;
+  --border: #dce3ea;
+  --border-soft: #e8eef5;
   --accent: #1856d8;
-  --accent-soft: rgba(24, 86, 216, 0.10);
+  --accent-soft: #edf3ff;
   --c9: #1856d8;
   --c12: #b3541e;
   --c16: #0e7a5f;
   --glow: rgba(24, 86, 216, 0.35);
-  --scrim: rgba(28, 37, 48, 0.42);
-  --header-bg: rgba(246, 244, 238, 0.86);
-  --mark: rgba(24, 86, 216, 0.22);
+  --scrim: rgba(23, 38, 50, 0.42);
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --mark: rgba(24, 86, 216, 0.18);
   color-scheme: light;
 }
 [data-theme="dark"] {
@@ -47,7 +47,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-family: "Microsoft YaHei", "PingFang SC", "SimHei", "Heiti SC", Arial, sans-serif;
   line-height: 1.75;
   transition: background-color .35s ease, color .35s ease;
 }
@@ -151,19 +151,80 @@ section { scroll-margin-top: 4.6rem; }
   margin: .2rem 0 .8rem; font-weight: normal;
 }
 .topic-docs ul { list-style: none; margin: 0; padding: 0; }
-.topic-docs li { margin: 0 0 .5rem; }
-.topic-docs li a {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
-  padding: .7rem .95rem; border: 1px solid var(--border-soft); border-radius: 8px;
-  background: var(--surface); color: var(--ink);
+.file-row {
+  display: flex; align-items: center; gap: .6rem; margin: 0 0 .55rem;
+  border: 1px solid var(--border-soft); border-radius: 8px; background: var(--surface);
+  padding: .55rem .7rem;
   transition: border-color .2s, background-color .2s, transform .2s;
 }
-.topic-docs li a:hover {
-  border-color: var(--topic); background: var(--accent-soft);
-  text-decoration: none; transform: translateX(3px);
+.file-row:hover { border-color: var(--topic); background: var(--accent-soft); transform: translateX(3px); }
+.file-main { display: flex; align-items: center; gap: .6rem; flex: 1; min-width: 0; color: var(--ink); }
+.file-main:hover { text-decoration: none; }
+.file-icon { flex: none; color: var(--topic); display: inline-flex; }
+.file-icon svg { width: 20px; height: 20px; }
+.file-name { font-weight: bold; font-size: .98rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-main:hover .file-name { color: var(--topic); }
+.dl-btn {
+  flex: none; display: inline-flex; align-items: center; gap: .35rem;
+  font: inherit; font-size: .8rem; color: var(--muted);
+  background: transparent; border: 1px solid var(--border); border-radius: 6px;
+  padding: .28rem .6rem; cursor: pointer;
+  transition: color .2s, border-color .2s, background-color .2s;
 }
-.topic-docs li a::after { content: "→"; color: var(--topic); flex: none; }
-.doc-kind { color: var(--muted); font-size: .8rem; flex: none; }
+.dl-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--surface); }
+.dl-btn svg { width: 14px; height: 14px; }
+.dl-btn[disabled] { opacity: .6; cursor: progress; }
+.topic-en { color: var(--muted); font-size: .8rem; letter-spacing: .02em; margin-left: .55rem; font-weight: normal; }
+
+/* 玩一局 */
+.play-row { display: flex; align-items: center; gap: .9rem; margin-top: .9rem; flex-wrap: wrap; }
+.play-btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font: inherit; font-size: .92rem; font-weight: bold; color: #fff;
+  background: var(--accent); border: none; border-radius: 8px; padding: .5rem 1.1rem; cursor: pointer;
+  box-shadow: 0 4px 14px var(--glow);
+  transition: transform .15s, box-shadow .2s;
+}
+.play-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px var(--glow); }
+.play-btn:active { transform: translateY(0); }
+.play-note { color: var(--muted); font-size: .8rem; }
+
+/* 游戏 overlays */
+#game-overlay {
+  position: fixed; inset: 0; z-index: 120; background: var(--scrim);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+}
+#game-overlay[hidden] { display: none; }
+.game-panel {
+  width: min(56rem, 100%); background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.game-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .7rem 1rem; border-bottom: 1px solid var(--border-soft); }
+.game-title { font-weight: bold; }
+.game-tools { display: flex; gap: .4rem; }
+.game-tools button {
+  font: inherit; font-size: .8rem; color: var(--ink-soft); background: transparent;
+  border: 1px solid var(--border); border-radius: 6px; padding: .25rem .6rem; cursor: pointer;
+}
+.game-tools button:hover { color: var(--accent); border-color: var(--accent); }
+.runner-hud { display: flex; gap: 1.4rem; padding: .5rem 1rem; color: var(--muted); font-size: .85rem; border-bottom: 1px solid var(--border-soft); }
+.runner-hud b { color: var(--ink); }
+.runner-stage { position: relative; height: min(52vh, 26rem); background: var(--surface-2); }
+#runner-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+.runner-msg {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .8rem; text-align: center; padding: 1rem; background: rgba(13, 20, 28, .62); color: #f2f6fb;
+}
+.runner-msg[hidden] { display: none; }
+.rm-title { font-size: 1.3rem; font-weight: bold; }
+.rm-sub { font-size: .88rem; opacity: .85; max-width: 34rem; }
+.runner-msg button {
+  font: inherit; font-weight: bold; color: #fff; background: var(--accent);
+  border: none; border-radius: 8px; padding: .5rem 1.4rem; cursor: pointer;
+}
+.game-foot { padding: .5rem 1rem; color: var(--muted); font-size: .78rem; border-top: 1px solid var(--border-soft); }
 
 /* ============ 笔记排版 ============ */
 h1 { font-size: 1.6rem; margin: 1.4rem 0 .8rem; }
@@ -234,6 +295,9 @@ footer {
   .site-header { padding: 0 .8rem; }
   .tool-btn span { display: none; }
   main { padding: 4.8rem 1rem 2rem; }
+  .runner-stage { height: 46vh; }
+  .dl-btn span { display: none; }
+  .game-foot { font-size: .72rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

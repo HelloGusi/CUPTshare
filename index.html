@@ -11,12 +11,19 @@ wide: true
   <div class="about-right">
     <canvas id="binary-field" aria-label="二进制互动场：移动鼠标扰动，点击翻转比特"></canvas>
     <p class="field-hint">移动鼠标扰动比特场 · 点击翻转一片</p>
+    <div class="play-row">
+      <button id="play-open" class="play-btn" type="button">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+        玩一局 · 信号跑者
+      </button>
+      <span class="play-note">队友放松用 · 空格跳跃，空中再按二段跳</span>
+    </div>
   </div>
 </section>
 
 <section id="topic-9" class="topic topic-9">
   <a class="topic-label" href="{{ '/题目9-散景/' | relative_url }}">
-    <span class="topic-no">题目 9</span>
+    <span class="topic-no">题目 9<span class="topic-en">Photographic bokeh</span></span>
     <span class="topic-name">散景</span>
   </a>
   <div class="topic-docs">
@@ -25,10 +32,26 @@ wide: true
       {%- assign folder = site.html_pages | where_exp: "p", "p.path contains '题目9-散景'" -%}
       {%- assign docs = folder | where_exp: "p", "p.name != 'index.md'" | sort: "path" -%}
       {%- for p in docs -%}
-      <li><a href="{{ p.url | relative_url }}"><span>{{ p.title | default: p.name | remove: '.md' }}</span><span class="doc-kind">推导</span></a></li>
+      <li class="file-row">
+        <a class="file-main" href="{{ p.url | relative_url }}">
+          <span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+          <span class="file-name">{{ p.title | default: p.name | remove: '.md' }}</span>
+        </a>
+        <button class="dl-btn" type="button" data-path="{{ p.path }}" data-name="{{ p.name }}" aria-label="下载 {{ p.title | default: p.name | remove: '.md' }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>下载</span>
+        </button>
+      </li>
       {%- endfor -%}
       {%- if docs.size == 0 -%}
-      <li><a href="{{ '/题目9-散景/' | relative_url }}"><span>题目原文与初步想法</span><span class="doc-kind">题目页</span></a></li>
+      <li class="file-row">
+        <a class="file-main" href="{{ '/题目9-散景/' | relative_url }}">
+          <span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+          <span class="file-name">题目原文与初步想法</span>
+        </a>
+        <button class="dl-btn" type="button" data-path="题目9-散景/index.md" data-name="index.md" aria-label="下载 题目原文与初步想法">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>下载</span>
+        </button>
+      </li>
       {%- endif -%}
     </ul>
   </div>
@@ -36,7 +59,7 @@ wide: true
 
 <section id="topic-12" class="topic topic-12">
   <a class="topic-label" href="{{ '/题目12-粉笔点线/' | relative_url }}">
-    <span class="topic-no">题目 12</span>
+    <span class="topic-no">题目 12<span class="topic-en">Dotted line trick</span></span>
     <span class="topic-name">粉笔点线</span>
   </a>
   <div class="topic-docs">
@@ -45,10 +68,26 @@ wide: true
       {%- assign folder = site.html_pages | where_exp: "p", "p.path contains '题目12-粉笔点线'" -%}
       {%- assign docs = folder | where_exp: "p", "p.name != 'index.md'" | sort: "path" -%}
       {%- for p in docs -%}
-      <li><a href="{{ p.url | relative_url }}"><span>{{ p.title | default: p.name | remove: '.md' }}</span><span class="doc-kind">推导</span></a></li>
+      <li class="file-row">
+        <a class="file-main" href="{{ p.url | relative_url }}">
+          <span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+          <span class="file-name">{{ p.title | default: p.name | remove: '.md' }}</span>
+        </a>
+        <button class="dl-btn" type="button" data-path="{{ p.path }}" data-name="{{ p.name }}" aria-label="下载 {{ p.title | default: p.name | remove: '.md' }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>下载</span>
+        </button>
+      </li>
       {%- endfor -%}
       {%- if docs.size == 0 -%}
-      <li><a href="{{ '/题目12-粉笔点线/' | relative_url }}"><span>题目原文与初步想法</span><span class="doc-kind">题目页</span></a></li>
+      <li class="file-row">
+        <a class="file-main" href="{{ '/题目12-粉笔点线/' | relative_url }}">
+          <span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+          <span class="file-name">题目原文与初步想法</span>
+        </a>
+        <button class="dl-btn" type="button" data-path="题目12-粉笔点线/index.md" data-name="index.md" aria-label="下载 题目原文与初步想法">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>下载</span>
+        </button>
+      </li>
       {%- endif -%}
     </ul>
   </div>
@@ -56,7 +95,7 @@ wide: true
 
 <section id="topic-16" class="topic topic-16">
   <a class="topic-label" href="{{ '/题目16-磁性旋转木马/' | relative_url }}">
-    <span class="topic-no">题目 16</span>
+    <span class="topic-no">题目 16<span class="topic-en">Magnetic carousel</span></span>
     <span class="topic-name">磁性旋转木马</span>
   </a>
   <div class="topic-docs">
@@ -65,11 +104,54 @@ wide: true
       {%- assign folder = site.html_pages | where_exp: "p", "p.path contains '题目16-磁性旋转木马'" -%}
       {%- assign docs = folder | where_exp: "p", "p.name != 'index.md'" | sort: "path" -%}
       {%- for p in docs -%}
-      <li><a href="{{ p.url | relative_url }}"><span>{{ p.title | default: p.name | remove: '.md' }}</span><span class="doc-kind">推导</span></a></li>
+      <li class="file-row">
+        <a class="file-main" href="{{ p.url | relative_url }}">
+          <span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+          <span class="file-name">{{ p.title | default: p.name | remove: '.md' }}</span>
+        </a>
+        <button class="dl-btn" type="button" data-path="{{ p.path }}" data-name="{{ p.name }}" aria-label="下载 {{ p.title | default: p.name | remove: '.md' }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>下载</span>
+        </button>
+      </li>
       {%- endfor -%}
       {%- if docs.size == 0 -%}
-      <li><a href="{{ '/题目16-磁性旋转木马/' | relative_url }}"><span>题目原文与初步想法</span><span class="doc-kind">题目页</span></a></li>
+      <li class="file-row">
+        <a class="file-main" href="{{ '/题目16-磁性旋转木马/' | relative_url }}">
+          <span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+          <span class="file-name">题目原文与初步想法</span>
+        </a>
+        <button class="dl-btn" type="button" data-path="题目16-磁性旋转木马/index.md" data-name="index.md" aria-label="下载 题目原文与初步想法">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>下载</span>
+        </button>
+      </li>
       {%- endif -%}
     </ul>
   </div>
 </section>
+
+<div id="game-overlay" hidden>
+  <div class="game-panel" role="dialog" aria-modal="true" aria-label="信号跑者小游戏">
+    <div class="game-head">
+      <span class="game-title">信号跑者 · 穿越机械原野</span>
+      <div class="game-tools">
+        <button id="game-sound" type="button" aria-label="开关音效">音效 开</button>
+        <button id="game-pause" type="button">暂停</button>
+        <button id="game-close" type="button">退出 Esc</button>
+      </div>
+    </div>
+    <div class="runner-hud">
+      <span>距离 <b id="run-score">0</b> m</span>
+      <span id="run-stage">边缘机房</span>
+      <span>最好 <b id="run-best">0</b> m</span>
+    </div>
+    <div class="runner-stage">
+      <canvas id="runner-canvas" aria-label="信号跑者游戏画面：空格或上箭头跳跃，P 暂停"></canvas>
+      <div id="runner-msg" class="runner-msg">
+        <span class="rm-title" id="rm-title">信号跑者</span>
+        <span class="rm-sub" id="rm-sub">空格 / ↑ / W 跳跃，空中再按一次可二段跳；也可点击画面。P 暂停，Esc 退出。</span>
+        <button id="rm-action" type="button">开始</button>
+      </div>
+    </div>
+    <div class="game-foot">跳过管道与天线塔、跃过裂谷；距离越远速度越快，区域随之切换。摔坏后可再来一次。</div>
+  </div>
+</div>
