@@ -12,10 +12,19 @@ Bokeh is an effect observed in photographs that show objects at different distan
 
 ## 进度
 
-初步想法：决定实际图像的是理想图像的光强分布，与PSF(点扩散函数)，关键在于计算PSF。PSF可分为两部分贡献：几何光学成像与衍射效应，两者贡献此消彼长。实际测量时还要定义清晰度的指标，预计使用MTF50。
+已建立理想薄透镜与共面任意光阑的几何和衍射成像模型，并完成简单图形的单色 PSF 数值计算，比较合焦与等量前后离焦。波动 PSF 同时包含离焦和衍射，几何 PSF 用于对照。
+
+- [几何与衍射成像理论](./几何与衍射成像理论.md)：第 6 节介绍程序参数、各函数功能、输出文件和运行方式。
+- [数值计算程序](./aperture_psf.py)
+- [三种孔径的 PSF 比较图](./numerical_output/psf_comparison.png)
+- [数值检查结果](./numerical_output/checks.json)
+
+实际测量还需定义清晰度指标，预计使用 MTF50。
 
 ## 待办
 
 - 文献调研
-- 物理模型
+- 扩展物体成像、多深度及多波长计算
+- MTF50 等清晰度指标与参数扫描
+- 真实镜头的有效瞳面、口径裁切与模型适用范围
 - 实验方案

@@ -1,0 +1,97 @@
+{
+  "circle_1": {
+    "u_m": null,
+    "delta_per_m": -1.0,
+    "s": -0.05263157894736842,
+    "dq_um": 1.4134457236842104,
+    "pupil_phase_step_bound_rad": 0.2279082670513323,
+    "discrete_psf_integral": 1.0,
+    "power_fraction_in_200um_square": 0.9914154441081285
+  },
+  "circle_2": {
+    "u_m": 1.0,
+    "delta_per_m": 0.0,
+    "s": 0.0,
+    "dq_um": 1.4134457236842104,
+    "pupil_phase_step_bound_rad": 0.0,
+    "discrete_psf_integral": 1.0000000000000004,
+    "power_fraction_in_200um_square": 0.993415807777817
+  },
+  "circle_3": {
+    "u_m": 0.5,
+    "delta_per_m": 1.0,
+    "s": 0.05263157894736842,
+    "dq_um": 1.4134457236842104,
+    "pupil_phase_step_bound_rad": 0.2279082670513323,
+    "discrete_psf_integral": 1.0,
+    "power_fraction_in_200um_square": 0.9914154441081285
+  },
+  "circle_symmetry_relative_max_error": 4.67882593946183e-16,
+  "circle_refinement_relative_L1_in_200um_square": 0.007191265257988424,
+  "triangle_1": {
+    "u_m": null,
+    "delta_per_m": -1.0,
+    "s": -0.05263157894736842,
+    "dq_um": 1.4134457236842104,
+    "pupil_phase_step_bound_rad": 0.22905066437991037,
+    "discrete_psf_integral": 1.0000000000000004,
+    "power_fraction_in_200um_square": 0.985609728087294
+  },
+  "triangle_2": {
+    "u_m": 1.0,
+    "delta_per_m": 0.0,
+    "s": 0.0,
+    "dq_um": 1.4134457236842104,
+    "pupil_phase_step_bound_rad": 0.0,
+    "discrete_psf_integral": 1.0000000000000004,
+    "power_fraction_in_200um_square": 0.9867345213449817
+  },
+  "triangle_3": {
+    "u_m": 0.5,
+    "delta_per_m": 1.0,
+    "s": 0.05263157894736842,
+    "dq_um": 1.4134457236842104,
+    "pupil_phase_step_bound_rad": 0.22905066437991037,
+    "discrete_psf_integral": 1.0,
+    "power_fraction_in_200um_square": 0.9856097280872939
+  },
+  "triangle_symmetry_relative_max_error": 7.740099491483504e-16,
+  "triangle_refinement_relative_L1_in_200um_square": 0.012255121035654784,
+  "square_1": {
+    "u_m": null,
+    "delta_per_m": -1.0,
+    "s": -0.05263157894736842,
+    "dq_um": 1.4134457236842104,
+    "pupil_phase_step_bound_rad": 0.2279082670513323,
+    "discrete_psf_integral": 1.0000000000000002,
+    "power_fraction_in_200um_square": 0.9900260034128421
+  },
+  "square_2": {
+    "u_m": 1.0,
+    "delta_per_m": 0.0,
+    "s": 0.0,
+    "dq_um": 1.4134457236842104,
+    "pupil_phase_step_bound_rad": 0.0,
+    "discrete_psf_integral": 1.0000000000000002,
+    "power_fraction_in_200um_square": 0.9927966328425669
+  },
+  "square_3": {
+    "u_m": 0.5,
+    "delta_per_m": 1.0,
+    "s": 0.05263157894736842,
+    "dq_um": 1.4134457236842104,
+    "pupil_phase_step_bound_rad": 0.2279082670513323,
+    "discrete_psf_integral": 1.0000000000000002,
+    "power_fraction_in_200um_square": 0.9900260034128422
+  },
+  "square_symmetry_relative_max_error": 7.888514900927488e-16,
+  "square_refinement_relative_L1_in_200um_square": 0.0188757057720243,
+  "square_focus_sinc_relative_max_error_in_100um": 0.00499374999999957,
+  "notes": [
+    "Displayed panels use individual peak normalization only for visualization.",
+    "Stored PSFs use physical normalization, without renormalizing cropped data.",
+    "FFT Parseval can hold despite aliasing; refinement and analytical checks are separate.",
+    "Refinement compares 256 and 512 pupil samples with identical physical extent.",
+    "Geometric hard boundaries are point-sampled, so their discrete integral has quadrature error."
+  ]
+}
